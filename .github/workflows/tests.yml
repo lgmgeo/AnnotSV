@@ -27,7 +27,9 @@ jobs:
       # tclsh runs the original Tcl procs for the parity tests; bedtools and
       # bcftools are used by AnnotSV itself. Without them those tests skip.
       - name: Install Tcl, bedtools and bcftools
-        run: sudo apt-get update && sudo apt-get install -y tcl bedtools bcftools
+        run: |
+          sudo apt-get -o Acquire::Retries=5 update
+          sudo apt-get -o Acquire::Retries=5 install -y tcl bedtools bcftools
 
       - name: Install AnnotSV (Python)
         run: python -m pip install ".[test]"
