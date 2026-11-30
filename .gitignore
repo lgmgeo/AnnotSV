@@ -46,3 +46,5 @@ share/python3/variantconvert/src/variantconvert.egg-info/
 __pycache__/
 *.egg-info/
 .pytest_cache/
+build/
+dist/
