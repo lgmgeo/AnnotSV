@@ -60,3 +60,12 @@ column with `DEFAULT_UNORDERED_COLS` or a file with
 
 `--rel-tol`, `--abs-tol` and `--unordered-lists` remain available for
 debugging. A run that passes only with them does not meet the standard.
+
+## Reference Tcl version
+
+Golden files must come from the Tcl in this repo (AnnotSV master after
+lgmgeo/AnnotSV PR #363), not from a released 3.5.10 install. 3.5.10 reads the
+partially overlapping benign SV entries two at a time, so its `po_B_*_allG_*`
+columns are always empty, its `po_B_*_someG_*` columns hold alternating
+"coord source" pairs, and ranking criteria 4O/2C/2F never apply. The Python
+port follows the fixed code (decided 2026-11-30).
