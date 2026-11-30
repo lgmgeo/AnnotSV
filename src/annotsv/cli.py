@@ -15,7 +15,7 @@ import time
 from typing import List, Optional, Sequence
 
 from . import __version__
-from . import regions
+from . import benign, pathogenic, regions
 from .config import (OPTION_CLI_NAMES, ConfigExit, arguments_listing, collect_external_gene_files,
                      configure, default_install_dir)
 from .general import content_from_file
@@ -108,11 +108,17 @@ def main(argv: Optional[Sequence[str]] = None, install_dir: Optional[str] = None
         check_variantconvert_configfile(config)
         check_genes_file(config)
         check_gene_based_files(config)
+        # SVincludedInFt: benign SV (bin/AnnotSV runs them before the gene intolerance files)
+        benign.check_benign_files(config)
+        benign.check_overlapped_genes_benign_files(config)
         check_gene_intolerance_files(config)
         # Breakpoint annotations, then cytoband
         regions.check_fasta_files(config)
         regions.check_breakpoint_files(config)
         regions.check_cytoband(config)
+        # FtIncludedInSV: pathogenic SV and pathogenic SNV/indel
+        pathogenic.check_pathogenic_files(config)
+        pathogenic.check_patho_snvindel_file(config)
         check_regulatory_elements_files(config)
         regions.check_tad_files(config)
         regions.check_cosmic_file(config)
@@ -126,6 +132,8 @@ def main(argv: Optional[Sequence[str]] = None, install_dir: Optional[str] = None
                             header_file_to_remove=sv.header_file_to_remove,
                             gene_based=GeneBasedAnnotations(config),
                             regions=regions.RegionAnnotations(config),
+                            pathogenic=pathogenic.PathogenicAnnotations(config),
+                            benign=benign.BenignAnnotations(config),
                             phenogenius=regulatory.phenogenius, exomiser=regulatory.exomiser)
     except ConfigExit as exc:
         print(exc.message)

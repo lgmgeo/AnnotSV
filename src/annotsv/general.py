@@ -25,8 +25,8 @@ sort_on_element = tcl.sort_on_element
 # --------------------------------------------------------------------------
 def _open_text(path: str):
     if path.endswith(".gz"):
-        return gzip.open(path, "rt", newline="")
-    return open(path, "r", newline="")
+        return gzip.open(path, "rt", encoding="utf-8", errors="surrogateescape", newline="")
+    return open(path, "r", encoding="utf-8", errors="surrogateescape", newline="")
 
 
 def first_line_from_file(path: str) -> str:
@@ -40,7 +40,7 @@ def content_from_file(path: str) -> str:
     """ContentFromFile: whole file content, without the final newline."""
     if path == "":
         return ""
-    with open(path, "r", newline="") as f:
+    with open(path, "r", encoding="utf-8", errors="surrogateescape", newline="") as f:
         text = f.read()
     return text[:-1] if text.endswith("\n") else text
 
@@ -54,7 +54,7 @@ def content_from_gz_file(path: str) -> str:
     """ContentFromGZFile."""
     if path == "":
         return ""
-    with gzip.open(path, "rt", newline="") as f:
+    with gzip.open(path, "rt", encoding="utf-8", errors="surrogateescape", newline="") as f:
         text = f.read()
     return text[:-1] if text.endswith("\n") else text
 
@@ -66,14 +66,14 @@ def lines_from_gz_file(path: str) -> List[str]:
 
 def replace_text_in_file(text: str, path: str) -> int:
     """ReplaceTextInFile: overwrite ``path`` with ``text`` plus a newline."""
-    with open(path, "w", newline="") as f:
+    with open(path, "w", encoding="utf-8", errors="surrogateescape", newline="") as f:
         f.write(text + "\n")
     return 1
 
 
 def write_text_in_file(text: str, path: str) -> int:
     """WriteTextInFile: append ``text`` plus a newline to ``path``."""
-    with open(path, "a", newline="") as f:
+    with open(path, "a", encoding="utf-8", errors="surrogateescape", newline="") as f:
         f.write(text + "\n")
     return 1
 
@@ -218,7 +218,7 @@ def check_bed(bed_file: str, output_dir: str, bed_dir: str = "", merge_overlap: 
     text: Dict[str, List[str]] = {}
     lengths: List[int] = []
     header = ""
-    with open(bed_file, "r", newline="") as f:
+    with open(bed_file, "r", encoding="utf-8", errors="surrogateescape", newline="") as f:
         for raw in f:
             line = raw.rstrip("\n")
             if line == "":
@@ -317,7 +317,7 @@ def is_an_empty_file(path: str) -> int:
 
 
 def _first_data_line_length(bed_file: str) -> Optional[int]:
-    with open(bed_file, "r", newline="") as f:
+    with open(bed_file, "r", encoding="utf-8", errors="surrogateescape", newline="") as f:
         for raw in f:
             line = raw.rstrip("\n")
             if line == "" or line.startswith("#"):
@@ -351,7 +351,7 @@ def check_samplesid_bed_col(config, bed_file: str) -> None:
     config["samplesidTSVcol"] = str(idx + 2)
 
     to_write, from_start = [], []
-    with open(bed_file, "r", newline="") as f:
+    with open(bed_file, "r", encoding="utf-8", errors="surrogateescape", newline="") as f:
         for raw in f:
             line = raw.rstrip("\n")
             if line == "":

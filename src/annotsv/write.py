@@ -320,7 +320,7 @@ def write_users_bed(config, full_and_split_file: str) -> str:
     if os.path.exists(users):
         os.remove(users)
     text = set()
-    with open(full_and_split_file, "r", newline="") as f:
+    with open(full_and_split_file, "r", encoding="utf-8", errors="surrogateescape", newline="") as f:
         for raw in f:
             line = raw[:-1] if raw.endswith("\n") else raw
             if line == "":
@@ -453,7 +453,7 @@ def organize_annotation(config, genes: GenesResult, vcf_header: Optional[str] = 
     best_exomiser: Dict[str, str] = {}
     annotsv_id = ""
 
-    with open(genes.full_and_split_file, "r", newline="") as f:
+    with open(genes.full_and_split_file, "r", encoding="utf-8", errors="surrogateescape", newline="") as f:
         for raw in f:
             line = raw[:-1] if raw.endswith("\n") else raw
             if line == "":
