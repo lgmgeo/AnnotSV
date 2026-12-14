@@ -254,6 +254,29 @@ return $newList
 }
 
 
+# Join the sources and the coordinates of annotation SVs into 2 ";"-separated lists, kept
+# item by item: the n-th source is the source of the n-th coordinate.
+# Identical (source, coordinate) pairs are kept once, and the pairs are sorted by start, then end.
+# Returns: {sources coordinates}
+proc JoinSourceCoordPairs {L_source L_coord} {
+set L_pairs {}
+foreach source $L_source coord $L_coord {
+    # Sorted on the numbers: some annotation files write "chr6:32637158-32648355", others "6:32637159-32648355"
+    if {![regexp {:([0-9]+)-([0-9]+)$} $coord match start end]} {set start 0; set end 0}
+    lappend L_pairs [list $coord $source $start $end]
+}
+set L_sources {}
+set L_coords {}
+# lsort is stable: sorting by end, then by start, orders the pairs by (start, end)
+foreach pair [lsort -integer -index 2 [lsort -integer -index 3 [lsort -unique $L_pairs]]] {
+    lassign $pair coord source
+    lappend L_coords $coord
+    lappend L_sources $source
+}
+return [list [join $L_sources ";"] [join $L_coords ";"]]
+}
+
+
 
 ##############################################################################
 #                          WORKING WITH SV TYPE

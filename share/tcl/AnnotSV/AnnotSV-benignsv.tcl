@@ -1655,8 +1655,8 @@ proc benignSVannotation {SVchrom SVstart SVend} {
                     if {[lsearch -regexp "$g_AnnotSV(outputColHeader)" "^B_[string tolower ${svtype}]_"] eq -1} { continue }
                     
                     if {[info exists L_benign_coord($SVtoAnn,$svtype)]} {
-                        lappend L_benignText($SVtoAnn) "[join [lsort -unique $L_benign_source($SVtoAnn,$svtype)] ";"]"
-                        lappend L_benignText($SVtoAnn) "[join $L_benign_coord($SVtoAnn,$svtype) ";"]"
+                        # Sources and coordinates are kept item by item (n-th source = source of the n-th coordinate)
+                        lappend L_benignText($SVtoAnn) {*}[JoinSourceCoordPairs $L_benign_source($SVtoAnn,$svtype) $L_benign_coord($SVtoAnn,$svtype)]
                         if {[set g_AnnotSV(metrics)] eq "fr"} {
                             # Change metrics from "." to ","
                             # We remove the exponential nomenclature: [expr {9.9443e-01}] = 0.99443

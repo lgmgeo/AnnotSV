@@ -598,7 +598,9 @@ proc pathogenicSVannotation {SVchrom SVstart SVend} {
                 if {$pathogenic_hpo ne ""} {
                     lappend L_pathogenic_hpo($SVtoAnn,$svtype) {*}[split $pathogenic_hpo " "]
                 }
-                lappend L_pathogenic_source($SVtoAnn,$svtype) $pathogenic_source
+                # One pathogenic SV can have several IDs (e.g. "dbVar:nssv15161685;nssv15161863"): they are joined
+                # with "," so that each ";"-separated item of P_*_source matches one item of P_*_coord.
+                lappend L_pathogenic_source($SVtoAnn,$svtype) [string map {";" ","} $pathogenic_source]
                 lappend L_pathogenic_coord($SVtoAnn,$svtype) $pathogenic_coord
             }
             file delete -force $tmpFile
@@ -624,8 +626,8 @@ proc pathogenicSVannotation {SVchrom SVstart SVend} {
                         } else {
                             lappend L_pathogenicText($SVtoAnn) ""
                         }
-                        lappend L_pathogenicText($SVtoAnn) "[join [lsort -unique $L_pathogenic_source($SVtoAnn,$svtype)] ";"]"
-                        lappend L_pathogenicText($SVtoAnn) "[join [lsort -unique $L_pathogenic_coord($SVtoAnn,$svtype)] ";"]"
+                        # Sources and coordinates are kept item by item (n-th source = source of the n-th coordinate)
+                        lappend L_pathogenicText($SVtoAnn) {*}[JoinSourceCoordPairs $L_pathogenic_source($SVtoAnn,$svtype) $L_pathogenic_coord($SVtoAnn,$svtype)]
                     } else {
                         lappend L_pathogenicText($SVtoAnn) {*}{"" "" "" ""}
                     }
@@ -726,7 +728,8 @@ proc poPathogenicSVannotation {SVchrom SVstart SVend} {
                     if {$po_pathogenic_hpo ne ""} {
                         lappend L_po_pathogenic_hpo($SVtoAnn,$svtype) {*}[split $po_pathogenic_hpo " "]
                     }
-                    lappend L_po_pathogenic_source($SVtoAnn,$svtype) $po_pathogenic_source
+                    # Several IDs of one pathogenic SV are joined with "," (see pathogenicSVannotation)
+                    lappend L_po_pathogenic_source($SVtoAnn,$svtype) [string map {";" ","} $po_pathogenic_source]
                     lappend L_po_pathogenic_coord($SVtoAnn,$svtype) $po_pathogenic_coord
                     lappend L_po_pathogenic_percent($SVtoAnn,$svtype) $percent
                 }
