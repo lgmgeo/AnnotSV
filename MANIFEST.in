@@ -1,0 +1,2 @@
+include etc/AnnotSV/configfile etc/AnnotSV/application.properties
+include commandLineOptions.txt License.txt changeLog.txt
