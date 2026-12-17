@@ -1,5 +1,5 @@
 ############################################################################################################
-# AnnotSV 3.5.10                                                                                           #
+# AnnotSV 3.5.11                                                                                           #
 #                                                                                                          #
 # AnnotSV: An integrated tool for Structural Variations annotation and ranking                             #
 #                                                                                                          #
