@@ -101,10 +101,10 @@ rm -f "Annotations_Human_${HUMAN_VERSION}.tar.gz"
 echo ""
 echo "Download Exomiser supporting data files:"
 echo ""
-curl -C - -LO "https://data.monarchinitiative.org/exomiser/data/${EXOMISERVERSION}_phenotype.zip"
-mkdir -p "Annotations_Exomiser/${EXOMISERVERSION}/"
-unzip "${EXOMISERVERSION}_phenotype.zip" -d "Annotations_Exomiser/${EXOMISERVERSION}/"
-rm -f "${EXOMISERVERSION}_phenotype.zip"
+curl -C - -LO "https://data.monarchinitiative.org/exomiser/data/${EXOMISER_VERSION}_phenotype.zip"
+mkdir -p "Annotations_Exomiser/${EXOMISER_VERSION}/"
+unzip "${EXOMISER_VERSION}_phenotype.zip" -d "Annotations_Exomiser/${EXOMISER_VERSION}/"
+rm -f "${EXOMISER_VERSION}_phenotype.zip"
 
 chmod -R 777 ./Annotations_*
 
