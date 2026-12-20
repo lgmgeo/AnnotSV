@@ -13,7 +13,6 @@ share/AnnotSV/Annotations_Exomiser/
 # Python reimplementation of AnnotSV
 # + PhenoGenius install
 share/python3/annotsv/
-src/annotsv/
 Python/
 share/python3/phenogeniuscli/
 
@@ -42,3 +41,10 @@ share/python3/variantconvert/src/variantconvert/converters/__pycache__/*.pyc
 share/python3/variantconvert/src/variantconvert.egg-info/
 
 
+
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
