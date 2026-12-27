@@ -347,11 +347,13 @@ proc VCFsToBED {SV_VCFfiles} {
     file delete -force "$SV_BEDfile"
     set VCFheader ""
     # Variants from the input file that are not annotated by AnnotSV are reported in $unannotatedOutputFile
-    if {[regexp "annotated" $g_AnnotSV(outputDir)/$g_AnnotSV(outputFile)]} {
-        regsub "annotated" $g_AnnotSV(outputDir)/$g_AnnotSV(outputFile) "unannotated" unannotatedOutputFile
+    # (only the output file name is modified: an "annotated" string in the output directory name must be kept as is)
+    if {[regexp "annotated" $g_AnnotSV(outputFile)]} {
+        regsub "annotated" $g_AnnotSV(outputFile) "unannotated" unannotatedOutputFileName
     } else {
-        regsub ".tsv$" $g_AnnotSV(outputDir)/$g_AnnotSV(outputFile) ".unannotated.tsv" unannotatedOutputFile
+        regsub ".tsv$" $g_AnnotSV(outputFile) ".unannotated.tsv" unannotatedOutputFileName
     }
+    set unannotatedOutputFile "$g_AnnotSV(outputDir)/$unannotatedOutputFileName"
     file delete -force $unannotatedOutputFile
     
     foreach VCFfile $SV_VCFfiles {
